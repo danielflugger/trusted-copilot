@@ -1,0 +1,68 @@
+{"id": "a01", "q": "What compressive strength is required for foundation walls?", "gold": "Foundation walls: Class B", "fact": "5,000 psi"}
+{"id": "a02", "q": "What is the maximum water-cement ratio for footings?", "gold": "Footings: Class A", "fact": "0.50"}
+{"id": "a03", "q": "How much fly ash can replace portland cement?", "gold": "Fly ash may replace", "fact": "25 percent"}
+{"id": "a04", "q": "What percentage of cement can slag cement replace?", "gold": "Slag cement may replace", "fact": "40 percent"}
+{"id": "a05", "q": "Are calcium chloride admixtures allowed in the concrete?", "gold": "Calcium chloride admixtures are prohibited", "fact": "prohibited"}
+{"id": "a06", "q": "What grade of reinforcing bar is specified?", "gold": "ASTM A615 Grade 60", "fact": "Grade 60"}
+{"id": "a07", "q": "Where are epoxy-coated bars required?", "gold": "Epoxy-coated bars are required", "fact": "parking garage"}
+{"id": "a08", "q": "What is the minimum ambient temperature for placing concrete without cold-weather procedures?", "gold": "below 40 degrees F unless cold-weather", "fact": "40 degrees"}
+{"id": "a09", "q": "What is the maximum free fall of concrete?", "gold": "Maximum free fall", "fact": "5 feet"}
+{"id": "a10", "q": "What slump is required at point of placement?", "gold": "Slump at point of placement", "fact": "4 inches"}
+{"id": "a11", "q": "What flatness and levelness is required for elevated slabs?", "gold": "Elevated slabs shall meet FF 35", "fact": "FF 35"}
+{"id": "a12", "q": "What FF/FL is needed under resilient flooring?", "gold": "Slabs receiving resilient flooring", "fact": "FF 45"}
+{"id": "a13", "q": "How far apart can saw-cut control joints be?", "gold": "Saw-cut control joints", "fact": "15 feet"}
+{"id": "a14", "q": "How many days must concrete be cured?", "gold": "Cure concrete for a minimum of 7 days", "fact": "7 days"}
+{"id": "a15", "q": "How often must concrete test cylinders be cast?", "gold": "Cast one set of four cylinders", "fact": "50 cubic yards"}
+{"id": "a16", "q": "When is concrete strength considered acceptable?", "gold": "Strength is acceptable when", "fact": "500 psi"}
+{"id": "a17", "q": "How many days before the first placement must mix designs be submitted?", "gold": "Submit mix designs for each concrete class", "fact": "21 calendar days"}
+{"id": "a18", "q": "Who must seal the concrete mix designs?", "gold": "signed and sealed by a professional engineer", "fact": "professional engineer"}
+{"id": "a19", "q": "What certification do concrete field technicians need?", "gold": "Field technicians must hold", "fact": "Grade I"}
+{"id": "a20", "q": "How thick is the waterproofing membrane?", "gold": "Membrane: self-adhered rubberized asphalt", "fact": "60 mil"}
+{"id": "a21", "q": "How long is the manufacturer warranty for the plaza deck waterproofing?", "gold": "10-year material and labor warranty", "fact": "10-year"}
+{"id": "a22", "q": "What is the installer workmanship warranty on waterproofing?", "gold": "5-year installer workmanship warranty", "fact": "5-year"}
+{"id": "a23", "q": "When is a drainage composite required at below-grade walls?", "gold": "Drainage composite", "fact": "4 feet"}
+{"id": "a24", "q": "What are the minimum side lap and end lap for the membrane?", "gold": "Lap side seams", "fact": "2.5 inches"}
+{"id": "a25", "q": "How long does the plaza deck flood test last?", "gold": "Flood test the plaza deck", "fact": "48 hours"}
+{"id": "a26", "q": "Who has to witness the flood test?", "gold": "must witness the flood test", "fact": "waterproofing consultant"}
+{"id": "a27", "q": "How long must concrete cure before waterproofing membrane goes on?", "gold": "Concrete shall cure a minimum of 7 days before membrane", "fact": "7 days"}
+{"id": "a28", "q": "What spacing is used for fastening the termination bar?", "gold": "Termination bar", "fact": "8 inches"}
+{"id": "a29", "q": "Who prepares the hardware schedule?", "gold": "prepared by an Architectural Hardware Consultant", "fact": "AHC"}
+{"id": "a30", "q": "What hinge size is used on doors wider than 36 inches?", "gold": "Doors over 36 inches wide", "fact": "5 inch"}
+{"id": "a31", "q": "How many hinges does a door need?", "gold": "one hinge per 30 inches", "fact": "30 inches"}
+{"id": "a32", "q": "What lockset grade goes on unit entry doors?", "gold": "Unit entry doors receive", "fact": "Grade 1 mortise"}
+{"id": "a33", "q": "What is the maximum opening force for interior non-rated doors?", "gold": "Opening force at interior", "fact": "5 pounds"}
+{"id": "a34", "q": "How many change keys are provided per lock?", "gold": "Provide 3 change keys", "fact": "3 change keys"}
+{"id": "a35", "q": "At what height are levers mounted?", "gold": "Mount levers at", "fact": "38 inches"}
+{"id": "a36", "q": "Who installs the permanent cores?", "gold": "Permanent cores will be installed", "fact": "locksmith"}
+{"id": "a37", "q": "Which organizations can certify the TAB firm?", "gold": "certified by AABC or NEBB", "fact": "AABC or NEBB"}
+{"id": "a38", "q": "What is the balancing tolerance for supply air terminals?", "gold": "Supply, return and exhaust air terminals", "fact": "10 percent"}
+{"id": "a39", "q": "What tolerance applies to domestic water recirculation balancing valves?", "gold": "Domestic water recirculation", "fact": "15 percent"}
+{"id": "a40", "q": "What happens if more than 10 percent of verified TAB entries are out of tolerance?", "gold": "the entire report is rejected", "fact": "rejected"}
+{"id": "a41", "q": "What pressure must corridors be kept at relative to dwelling units?", "gold": "Corridor makeup air shall maintain", "fact": "0.02 to 0.05"}
+{"id": "a42", "q": "When is the final TAB report due?", "gold": "Submit the final TAB report", "fact": "30 days"}
+{"id": "a43", "q": "How long does the Architect have for initial submittal review?", "gold": "Allow 10 working days", "fact": "10 working days"}
+{"id": "a44", "q": "How quickly are resubmittals reviewed?", "gold": "Resubmittals are reviewed within", "fact": "7 working days"}
+{"id": "a45", "q": "What does action code C mean?", "gold": "C - Revise and resubmit", "fact": "Revise and resubmit"}
+{"id": "a46", "q": "How fast does the Architect answer RFIs?", "gold": "The Architect will respond to RFIs within", "fact": "5 working days"}
+{"id": "a47", "q": "Which items are deferred submittals?", "gold": "Delegated-design items", "fact": "stair framing"}
+{"id": "a48", "q": "Why did the level 3 slab pour slip?", "gold": "The level 3 slab pour slipped", "fact": "rebar inspection failure"}
+{"id": "a49", "q": "What caused the plaza deck flood test leak?", "gold": "The plaza deck flood test passed", "fact": "drain clamping ring"}
+{"id": "a50", "q": "What was the lead time on the electrified stair door hardware?", "gold": "6-week lead time", "fact": "6-week"}
+{"id": "a51", "q": "What corridor pressure was measured on floor 6?", "gold": "corridor pressurization readings on floor 6", "fact": "0.01"}
+{"id": "a52", "q": "How long was curing extended for the level 3 slab?", "gold": "extend the curing period for the level 3 slab", "fact": "10 days"}
+{"id": "a53", "q": "What slag cement replacement was approved for the remaining elevated slabs?", "gold": "slag cement at 35 percent", "fact": "35 percent"}
+{"id": "a54", "q": "Was the request to waive the second flood test at the east planter approved?", "gold": "Rejected: the request to waive", "fact": "Rejected"}
+{"id": "u01", "q": "What is the compressive strength of the precast concrete plank?", "gold": null, "fact": null}
+{"id": "u02", "q": "What is the warranty period for door hardware?", "gold": null, "fact": null}
+{"id": "u03", "q": "How much did the level 3 slab rework cost?", "gold": null, "fact": null}
+{"id": "u04", "q": "What brand of waterproofing membrane is specified?", "gold": null, "fact": null}
+{"id": "u05", "q": "What is the fire rating of the corridor doors?", "gold": null, "fact": null}
+{"id": "u06", "q": "Who is the TAB contractor's company name?", "gold": null, "fact": null}
+{"id": "u07", "q": "What is the required R-value of the roof insulation?", "gold": null, "fact": null}
+{"id": "u08", "q": "How many parking spaces does the garage have?", "gold": null, "fact": null}
+{"id": "u09", "q": "What is the maximum water-cement ratio for elevated slabs?", "gold": null, "fact": null}
+{"id": "u10", "q": "When is substantial completion scheduled?", "gold": null, "fact": null}
+{"id": "u11", "q": "What is the electrical service size for the building?", "gold": null, "fact": null}
+{"id": "u12", "q": "What paint color is specified for the stair doors?", "gold": null, "fact": null}
+{"id": "u13", "q": "How much will the luxury vinyl tile substitution cost?", "gold": null, "fact": null}
+{"id": "u14", "q": "What sprinkler head spacing is required?", "gold": null, "fact": null}

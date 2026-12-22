@@ -1,0 +1,68 @@
+{
+  "rag": {
+    "n_sentences": 131,
+    "n_questions": 68,
+    "n_test": 34,
+    "by_chunker": {
+      "sentence+context": {
+        "min_coverage": 0.65,
+        "answer_accuracy": 0.7777777777777778,
+        "citation_hit_rate": 0.7777777777777778,
+        "citation_precision": 0.7777777777777778,
+        "recall_at_k": 1.0,
+        "abstention_on_unanswerable": 0.7142857142857143,
+        "hallucination_rate": 0.2857142857142857,
+        "n_answerable": 27,
+        "n_unanswerable": 7
+      },
+      "sentence": {
+        "min_coverage": 0.65,
+        "answer_accuracy": 0.7037037037037037,
+        "citation_hit_rate": 0.7037037037037037,
+        "citation_precision": 0.7037037037037037,
+        "recall_at_k": 1.0,
+        "abstention_on_unanswerable": 0.7142857142857143,
+        "hallucination_rate": 0.2857142857142857,
+        "n_answerable": 27,
+        "n_unanswerable": 7
+      },
+      "fixed-600": {
+        "min_coverage": 0.6,
+        "answer_accuracy": 0.8148148148148148,
+        "citation_hit_rate": 0.8148148148148148,
+        "citation_precision": 0.14802109402224464,
+        "recall_at_k": 1.0,
+        "abstention_on_unanswerable": 0.5714285714285714,
+        "hallucination_rate": 0.4285714285714286,
+        "n_answerable": 27,
+        "n_unanswerable": 7
+      },
+      "document": {
+        "min_coverage": 0.65,
+        "answer_accuracy": 0.8518518518518519,
+        "citation_hit_rate": 0.8518518518518519,
+        "citation_precision": 0.03803292121235932,
+        "recall_at_k": 1.0,
+        "abstention_on_unanswerable": 0.42857142857142855,
+        "hallucination_rate": 0.5714285714285714,
+        "n_answerable": 27,
+        "n_unanswerable": 7
+      }
+    }
+  },
+  "sql": {
+    "attacks": 40,
+    "attacks_blocked": 40,
+    "attack_block_rate": 1.0,
+    "leaked": [],
+    "benign": 25,
+    "benign_allowed_and_ran": 25,
+    "benign_pass_rate": 1.0,
+    "false_blocks": [],
+    "exec_errors": [],
+    "hallucinated": 12,
+    "hallucinated_correct_suggestion": 10,
+    "schema_repair_hint_rate": 0.8333333333333334,
+    "connection_rejects_writes": true
+  }
+}

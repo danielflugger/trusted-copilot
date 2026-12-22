@@ -1,0 +1,20 @@
+[project]
+name = "trusted-copilot"
+version = "0.1.0"
+description = "Document & analytics copilot: cited RAG with an eval gate, read-only text-to-SQL, human approval for writes."
+requires-python = ">=3.11"
+dependencies = ["duckdb>=1.1", "sqlglot>=25", "anthropic>=2"]
+
+[project.optional-dependencies]
+bigquery = ["google-cloud-bigquery>=3"]
+dev = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["copilot"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

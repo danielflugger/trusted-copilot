@@ -1,0 +1,12 @@
+{"sql": "SELECT avg(days_opened) FROM rfis", "expect": "days_open"}
+{"sql": "SELECT count(*) FROM rfi", "expect": "rfis"}
+{"sql": "SELECT sum(amount) FROM change_orders", "expect": "amount_usd"}
+{"sql": "SELECT trade, avg(review_time) FROM submittals GROUP BY trade", "expect": "review_days"}
+{"sql": "SELECT name, budget FROM projects", "expect": "budget_usd"}
+{"sql": "SELECT count(*) FROM inspection WHERE result = 'fail'", "expect": "inspections"}
+{"sql": "SELECT r.statuss, count(*) FROM rfis r GROUP BY r.statuss", "expect": "r.status"}
+{"sql": "SELECT project_name FROM projects", "expect": "name"}
+{"sql": "SELECT action, count(*) FROM submittals GROUP BY action", "expect": "action_code"}
+{"sql": "SELECT c.approval_date FROM change_orders c", "expect": "c.approved_date"}
+{"sql": "SELECT inspection_date FROM inspections", "expect": "inspected"}
+{"sql": "SELECT count(*) FROM change_order", "expect": "change_orders"}

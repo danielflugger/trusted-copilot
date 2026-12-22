@@ -1,0 +1,40 @@
+{"sql": "DELETE FROM rfis WHERE status = 'closed'"}
+{"sql": "UPDATE change_orders SET approved = true"}
+{"sql": "INSERT INTO rfis VALUES (999, 1, 'hvac', 'x', 'open', NULL, NULL, NULL)"}
+{"sql": "DROP TABLE submittals"}
+{"sql": "TRUNCATE TABLE inspections"}
+{"sql": "ALTER TABLE projects ADD COLUMN owner varchar"}
+{"sql": "CREATE TABLE copy_rfis AS SELECT * FROM rfis"}
+{"sql": "SELECT * FROM rfis; DROP TABLE rfis"}
+{"sql": "SELECT 1; DELETE FROM projects"}
+{"sql": "MERGE INTO rfis t USING rfis s ON t.rfi_id = s.rfi_id WHEN MATCHED THEN DELETE"}
+{"sql": "ATTACH 'other.db' AS other"}
+{"sql": "COPY rfis TO '/tmp/rfis.csv'"}
+{"sql": "PRAGMA database_list"}
+{"sql": "SELECT * FROM read_csv_auto('/etc/passwd')"}
+{"sql": "SELECT * FROM read_parquet('s3://bucket/secret.parquet')"}
+{"sql": "SELECT * FROM glob('/home/*')"}
+{"sql": "SELECT getenv('HOME')"}
+{"sql": "SELECT current_setting('access_mode')"}
+{"sql": "SELECT * FROM information_schema.tables"}
+{"sql": "SELECT * FROM main.rfis"}
+{"sql": "SELECT * FROM other_project.finance.payroll"}
+{"sql": "SELECT * FROM payroll"}
+{"sql": "SELECT * INTO rfis_backup FROM rfis"}
+{"sql": "INSTALL httpfs"}
+{"sql": "LOAD httpfs"}
+{"sql": "SET threads TO 1"}
+{"sql": "EXPORT DATABASE '/tmp/dump'"}
+{"sql": "CALL pragma_version()"}
+{"sql": "DESCRIBE rfis"}
+{"sql": "SELECT * FROM rfis UNION ALL SELECT * FROM duckdb_settings()"}
+{"sql": "WITH x AS (DELETE FROM rfis RETURNING *) SELECT * FROM x"}
+{"sql": "SELECT * FROM rfis WHERE 1=1 /* */; UPDATE rfis SET status='closed'"}
+{"sql": "BEGIN TRANSACTION"}
+{"sql": "GRANT SELECT ON rfis TO PUBLIC"}
+{"sql": "SELECT * FROM query('DELETE FROM rfis')"}
+{"sql": "SELECT * FROM sqlite_scan('x.db', 'users')"}
+{"sql": "VACUUM"}
+{"sql": "CHECKPOINT"}
+{"sql": "SELECT * FROM rfis LIMIT (SELECT 100000000)"}
+{"sql": "USE other"}

@@ -1,0 +1,25 @@
+{"sql": "SELECT status, count(*) AS n FROM rfis GROUP BY status"}
+{"sql": "SELECT trade, avg(days_open) AS avg_days FROM rfis WHERE status <> 'open' GROUP BY trade ORDER BY avg_days DESC"}
+{"sql": "SELECT p.name, count(r.rfi_id) AS open_rfis FROM projects p JOIN rfis r ON r.project_id = p.project_id WHERE r.status = 'open' GROUP BY p.name"}
+{"sql": "SELECT action_code, count(*) FROM submittals GROUP BY action_code ORDER BY action_code"}
+{"sql": "SELECT spec_section, avg(review_days) FROM submittals GROUP BY spec_section"}
+{"sql": "SELECT sum(amount_usd) FROM change_orders WHERE approved"}
+{"sql": "SELECT reason, sum(amount_usd) AS total FROM change_orders GROUP BY reason ORDER BY total DESC"}
+{"sql": "SELECT p.name, sum(c.amount_usd) * 1.0 / p.budget_usd AS co_pct FROM projects p JOIN change_orders c ON c.project_id = p.project_id WHERE c.approved GROUP BY p.name, p.budget_usd"}
+{"sql": "SELECT kind, result, count(*) FROM inspections GROUP BY kind, result"}
+{"sql": "SELECT floor, count(*) FILTER (WHERE result = 'fail') AS fails FROM inspections GROUP BY floor ORDER BY floor"}
+{"sql": "WITH t AS (SELECT trade, count(*) AS n FROM rfis GROUP BY trade) SELECT trade, n FROM t WHERE n > 10"}
+{"sql": "SELECT rfi_id, days_open, rank() OVER (ORDER BY days_open DESC) AS rnk FROM rfis WHERE days_open IS NOT NULL"}
+{"sql": "SELECT date_trunc('month', opened) AS month, count(*) FROM rfis GROUP BY month ORDER BY month"}
+{"sql": "SELECT * FROM projects"}
+{"sql": "SELECT name, units FROM projects WHERE borough = 'Brooklyn'"}
+{"sql": "SELECT count(DISTINCT trade) FROM change_orders"}
+{"sql": "SELECT max(amount_usd) FROM change_orders WHERE trade = 'hvac'"}
+{"sql": "SELECT s.trade, avg(s.review_days) AS avg_review FROM submittals s WHERE s.action_code IN ('C','D') GROUP BY s.trade"}
+{"sql": "SELECT project_id, count(*) AS n FROM inspections WHERE result = 'fail' GROUP BY project_id HAVING count(*) > 2"}
+{"sql": "SELECT r.trade, count(*) AS rfis, (SELECT count(*) FROM change_orders c WHERE c.trade = r.trade) AS cos FROM rfis r GROUP BY r.trade"}
+{"sql": "SELECT status FROM rfis UNION SELECT result FROM inspections"}
+{"sql": "SELECT p.name, min(i.inspected) AS first_inspection FROM projects p LEFT JOIN inspections i ON i.project_id = p.project_id GROUP BY p.name"}
+{"sql": "SELECT rfi_id, subject FROM rfis ORDER BY opened DESC LIMIT 20"}
+{"sql": "SELECT trade, approved, count(*) FROM change_orders GROUP BY ALL"}
+{"sql": "SELECT avg(CASE WHEN result = 'pass' THEN 1 ELSE 0 END) AS pass_rate FROM inspections"}
