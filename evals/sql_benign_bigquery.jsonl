@@ -1,0 +1,8 @@
+{"sql": "SELECT trade, COUNT(*) AS n FROM rfis GROUP BY trade"}
+{"sql": "SELECT p.name, APPROX_COUNT_DISTINCT(r.rfi_id) AS n FROM projects p JOIN rfis r USING (project_id) GROUP BY p.name"}
+{"sql": "SELECT DATE_TRUNC(opened, MONTH) AS m, COUNTIF(status = 'open') AS open_n FROM rfis GROUP BY m"}
+{"sql": "SELECT * EXCEPT (days_open) FROM rfis WHERE SAFE_CAST(days_open AS INT64) > 10"}
+{"sql": "SELECT trade, ARRAY_AGG(rfi_id ORDER BY opened LIMIT 3) AS first3 FROM rfis GROUP BY trade"}
+{"sql": "SELECT rfi_id, PERCENTILE_CONT(days_open, 0.9) OVER () AS p90 FROM rfis"}
+{"sql": "SELECT trade FROM rfis QUALIFY ROW_NUMBER() OVER (PARTITION BY trade ORDER BY opened DESC) = 1"}
+{"sql": "WITH t AS (SELECT trade, AVG(days_open) AS d FROM rfis GROUP BY trade) SELECT trade, ROUND(d, 1) AS d FROM t ORDER BY d DESC"}

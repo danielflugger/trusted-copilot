@@ -94,3 +94,28 @@ def test_budget_and_step_limits(tmp_path):
     planner = Scripted([call("search_docs", q=str(i)) for i in range(50)])
     agent, *_ = make(tmp_path, planner, limits=Limits(max_steps=3))
     assert agent.start("t")["status"] == "limit_steps"
+
+
+def test_malformed_tool_input_is_returned_as_error_not_executed(tmp_path):
+    created = []
+    planner = Scripted([call("create_rfi", subject=123), final("fixed")])
+    tools_seen = []
+    agent, store, audit, _ = make(tmp_path, planner, created=created)
+    agent.tools["create_rfi"].input_schema = {"type": "object", "properties": {"subject": {"type": "string"}},
+                                              "required": ["subject"], "additionalProperties": False}
+    out = agent.start("open an RFI")
+    assert out["status"] == "awaiting_approval"
+    out = agent.resume(out["run"], approve=True, reviewer="pm")
+    assert created == [] and out["status"] == "done"
+    assert "must be string" in planner.seen[-1]["content"][0]["content"]
+
+
+def test_validate_input_rules():
+    from copilot.agent import validate_input
+    s = {"type": "object", "properties": {"n": {"type": "integer"}, "k": {"type": "string", "enum": ["a", "b"]}},
+         "required": ["n"], "additionalProperties": False}
+    assert validate_input(s, {"n": 1, "k": "a"}) == []
+    assert validate_input(s, {"k": "c", "x": 1, "n": True}) == [
+        "field 'k' must be one of ['a', 'b']", "unexpected field 'x'", "field 'n' must be integer"] or \
+        len(validate_input(s, {"k": "c", "x": 1, "n": True})) == 3
+    assert validate_input(s, "nope") == ["input must be an object"]

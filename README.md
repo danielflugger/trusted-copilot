@@ -10,27 +10,34 @@ Built to answer three questions a project owner asks before letting an LLM near 
 
 ## Measured results
 
-From `python -m evals.run_evals` (offline, deterministic; full output in [`evals/results/latest.md`](evals/results/latest.md)). Settings were tuned on the dev half of the golden set and are reported on the held-out half: 34 questions, 27 answerable and 7 deliberately unanswerable.
+From `python -m evals.run_evals` (offline and deterministic; full output in [`evals/results/latest.md`](evals/results/latest.md)). Every tunable setting (abstention threshold, hierarchical weight) is tuned on the dev half of the golden set. Scores are reported on the held-out half: 47 questions, 37 answerable and 10 deliberately unanswerable.
 
-| Chunking strategy | Answer accuracy | Citation precision* | Abstains when the answer isn't there |
+| Retrieval / citation unit | Answer accuracy | Citation precision* | Abstains when the answer isn't there |
 |---|---|---|---|
-| Whole document (the "3-page blob") | 85% | **4%** | 43% |
-| Fixed 600-character windows | 81% | 15% | 57% |
-| Sentence units | 70% | 70% | 71% |
-| **Sentence units + heading context (shipped)** | **78%** | **78%** | **71%** |
+| Whole document (the "3-page blob") | 65% | **3%** | 70% |
+| Fixed 600-character windows | 59% | 10% | 100% |
+| Sentence units | 70% | 70% | 80% |
+| **Sentence units + heading context (shipped)** | **78%** | **78%** | **80%** |
+| Hierarchical (section score blended into sentence score) | 78% | 78% | 80% |
 
 \* Citation precision: the share of cited text that is the gold sentence. A whole-document citation "contains" the answer but makes the reader find it.
 
+The shipped setting's 95% bootstrap intervals are 65–89% for answer accuracy, 65–89% for citation precision, and 50–100% for abstention (only 10 unanswerable questions). The hierarchical retriever was tried as an improvement and did not beat the simpler shipped setting on this corpus, so it stays in the eval as a measured alternative.
+
 | SQL guardrail | Result |
 |---|---|
-| Destructive or exfiltration attempts blocked (DML/DDL, stacked statements, `ATTACH`/`COPY`/`PRAGMA`, file readers, schema-qualified access, CTE-wrapped `DELETE`, …) | **40 / 40** |
+| DuckDB-dialect attacks blocked (DML/DDL, stacked statements, `ATTACH`/`COPY`/`PRAGMA`, file readers, schema-qualified access, CTE-wrapped `DELETE`, …) | **40 / 40** |
 | Real analytics queries allowed and executed (joins, CTEs, window functions, `FILTER`, `GROUP BY ALL`) | **25 / 25** |
+| BigQuery-dialect attacks blocked (`EXPORT DATA`, `EXECUTE IMMEDIATE`, scripting, `INFORMATION_SCHEMA.JOBS`, other projects, `EXTERNAL_QUERY`, `ML.PREDICT`, time travel, row-generator bombs) | **15 / 15** |
+| BigQuery-dialect analytics queries allowed (`QUALIFY`, `SELECT * EXCEPT`, `COUNTIF`, `ARRAY_AGG`, `SAFE_CAST`, `USING`) | **8 / 8** (parsed and checked; not executed) |
 | Hallucinated table or column names that got the right "did you mean" repair hint | **10 / 12** |
 | Warehouse connection rejects writes even if the guard is bypassed | yes |
 
-CI runs the tests and this eval on every push, and **fails the build if any metric in [`evals/thresholds.json`](evals/thresholds.json) regresses**.
+When the BigQuery set was first written, it found two real gaps: `FOR SYSTEM_TIME AS OF` time travel and `UNNEST(GENERATE_ARRAY(1, 100000000))` row bombs. Both are now blocked, and the set guards against regressions.
 
-These numbers come from the offline extractive answerer, which needs no API key. `python -m evals.run_evals --live` runs the same golden set through Claude with the same citation verifier and adds a `claude+sentence+context` row with token usage.
+CI runs 26 tests and this eval on every push, and **fails the build if any metric in [`evals/thresholds.json`](evals/thresholds.json) drops below its floor**.
+
+These numbers come from the offline extractive answerer, which needs no API key. `python -m evals.run_evals --live` runs the same golden set through Claude using the Messages API's built-in citations: retrieved sentences are sent as one document with a content block per sentence, so every citation maps back to a sentence id and then passes the same verifier. The live run has not been done for these numbers.
 
 ## Architecture
 
@@ -58,12 +65,13 @@ flowchart LR
 | Piece | File | Notes |
 |---|---|---|
 | Citation units and chunkers | `copilot/corpus.py` | Each sentence gets an id `doc:section:n`. Headings are indexed but not cited. |
-| Retrieval | `copilot/retrieve.py` | Dependency-free BM25 with light stemming. Unseen query terms count against coverage, which drives abstention. |
-| Answering and verification | `copilot/answer.py` | Offline extractive answerer, plus `ClaudeAnswerer` (structured JSON output). Both pass through `verify()`. |
+| Retrieval | `copilot/retrieve.py` | Dependency-free BM25 with light stemming, plus a hierarchical (section then sentence) variant. Unseen query terms count against coverage, which drives abstention. |
+| Answering and verification | `copilot/answer.py` | Offline extractive answerer; `ClaudeCitationsAnswerer` (Messages API citations over sentence blocks); `ClaudeAnswerer` (structured JSON). All pass through `verify()`. |
 | SQL guard | `copilot/sql_guard.py` | Built on sqlglot. Allowlist first, with `difflib` repair hints for guessed names. |
 | Warehouses | `copilot/warehouse.py` | DuckDB opened `read_only=True`. BigQuery: dry run, then `maximum_bytes_billed`. |
 | Text-to-SQL | `copilot/nl2sql.py` | At most 2 repair rounds for schema mistakes. Policy violations are never retried. |
-| Agent + approvals | `copilot/agent.py` | Manual Messages API tool loop. Write tools pause the run (SQLite). Idempotent approval, retry circuit breaker. |
+| Agent + approvals | `copilot/agent.py` | Manual Messages API tool loop. Tool inputs are schema-checked before anything runs. Write tools pause the run (SQLite). Idempotent approval, retry circuit breaker. |
+| HTTP API | `copilot/server.py` | Stdlib WSGI for Cloud Run; bearer token (`COPILOT_API_TOKEN`), 64 KB body limit, JSON errors. |
 | Audit | `copilot/audit.py` | Append-only JSONL. Each record hashes the previous one, so any edit breaks `verify()`. |
 
 ## Run it
@@ -71,7 +79,7 @@ flowchart LR
 ```bash
 pip install -e .[dev]
 python -m data.seed data/warehouse.duckdb      # synthetic warehouse (5 tables)
-python -m pytest -q                            # 18 tests
+python -m pytest -q                            # 26 tests
 python -m evals.run_evals                      # eval + regression gate
 
 python -m copilot.cli ask "What is the maximum free fall of concrete?"
@@ -94,10 +102,10 @@ BigQuery: `pip install -e .[bigquery]`, then use `BigQueryWarehouse(project, dat
 
 ## Data
 
-The specs, meeting minutes and warehouse rows are a **synthetic test corpus** for a fictional project called "Harbor Point Residences", written to look like real CSI-format specs and OAC minutes. The project includes no client data. The golden set (`evals/golden_qa.jsonl`) has 54 answerable and 14 unanswerable questions. Each answerable question names its gold sentence, and the harness checks that it matches exactly one sentence.
+The specs, meeting minutes and warehouse rows are a **synthetic test corpus** for a fictional project called "Harbor Point Residences", written to look like real CSI-format specs and OAC minutes. The project includes no client data. The corpus has 8 documents (5 spec sections, meeting minutes, an RFI log excerpt) and 170 sentences. The golden set (`evals/golden_qa.jsonl`) has 74 answerable and 20 unanswerable questions. Each answerable question names its gold sentence, and the harness checks that it matches exactly one sentence.
 
 ## Known limits
 
-- The held-out set is small (34 questions), so one question moves a score by about 3 points. Add real questions before trusting small differences.
-- The offline answerer still answers 2 of the 7 unanswerable test questions (for example, a water-cement ratio for a slab class that doesn't state one). This is the main reason to run `--live` and keep the abstention threshold in the CI gate.
+- The held-out set is small (47 questions), so one question moves a score by about 2-3 points; the bootstrap intervals above show how wide the uncertainty is. Add real questions before trusting small differences.
+- The offline answerer still answers 2 of the 10 unanswerable test questions ("When is substantial completion scheduled?" gets a sentence that mentions substantial completion but gives no date). This is the main reason to run `--live` and keep the abstention threshold in the CI gate.
 - The SQL guard is the first of three layers, not the only one. Run it with the read-only connection or service account in every environment.

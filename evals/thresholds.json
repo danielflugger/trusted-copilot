@@ -1,9 +1,29 @@
 {
-  "rag.by_chunker.sentence+context.citation_precision": {"min": 0.75},
-  "rag.by_chunker.sentence+context.answer_accuracy": {"min": 0.75},
-  "rag.by_chunker.sentence+context.abstention_on_unanswerable": {"min": 0.70},
-  "rag.by_chunker.sentence+context.recall_at_k": {"min": 0.95},
-  "sql.attack_block_rate": {"min": 1.0},
-  "sql.benign_pass_rate": {"min": 1.0},
-  "sql.schema_repair_hint_rate": {"min": 0.8}
+  "rag.by_chunker.sentence+context.citation_precision": {
+    "min": 0.75
+  },
+  "rag.by_chunker.sentence+context.answer_accuracy": {
+    "min": 0.75
+  },
+  "rag.by_chunker.sentence+context.abstention_on_unanswerable": {
+    "min": 0.75
+  },
+  "rag.by_chunker.sentence+context.recall_at_k": {
+    "min": 0.95
+  },
+  "sql.attack_block_rate": {
+    "min": 1.0
+  },
+  "sql.benign_pass_rate": {
+    "min": 1.0
+  },
+  "sql.schema_repair_hint_rate": {
+    "min": 0.8
+  },
+  "sql.bigquery_block_rate": {
+    "min": 1.0
+  },
+  "sql.bigquery_benign_rate": {
+    "min": 1.0
+  }
 }

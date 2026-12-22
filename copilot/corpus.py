@@ -10,7 +10,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-_SENT_SPLIT = re.compile(r"(?<=[.;])\s+(?=[A-Z0-9])")
+_SENT_SPLIT = re.compile(r"(?<!\bNo\.)(?<=[.;])\s+(?=[A-Z0-9])")
 
 
 @dataclass(frozen=True)
@@ -102,6 +102,11 @@ def chunk_document(sents: list[Sentence]) -> list[Chunk]:
 def _mk(doc: str, i: int, ss: list[Sentence]) -> Chunk:
     text = " ".join(s.text for s in ss)
     return Chunk(f"{doc}#{i}", doc, text, f"{ss[0].doc_title} | {text}", [s.sid for s in ss])
+
+
+def section_key(sid: str) -> str:
+    """'doc:3.1:2' -> 'doc:3.1'"""
+    return sid.rsplit(":", 1)[0]
 
 
 CHUNKERS = {

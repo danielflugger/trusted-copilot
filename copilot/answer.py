@@ -118,3 +118,62 @@ class ClaudeAnswerer(ExtractiveAnswerer):
         if not data.get("answerable"):
             return Answer("", [], True, "model abstained")
         return verify(Answer(data["answer"], data.get("citations", [])), ctx)
+
+
+CITE_SYSTEM = """Answer questions about construction documents using only the provided document.
+Quote or closely paraphrase the sentences that state the answer, and keep the answer short.
+If the document does not state the answer, reply with exactly NOT_IN_DOCUMENTS and nothing else."""
+
+
+class ClaudeCitationsAnswerer(ExtractiveAnswerer):
+    """Live mode using the Messages API's built-in citations.
+
+    Retrieved sentences are sent as one custom-content document, one content block
+    per sentence. Claude's citations come back as ``content_block_location`` ranges,
+    which map straight back to sentence ids, so a citation can never point at text
+    that wasn't retrieved. The answer then goes through the same ``verify`` check.
+    """
+
+    def __init__(self, index, k: int = 8, model: str = "claude-opus-5-5", client=None):
+        super().__init__(index, k)
+        if client is None:
+            import anthropic
+            client = anthropic.Anthropic()
+        self.client = client
+        self.model = model
+        self.usage = {"input_tokens": 0, "output_tokens": 0}
+
+    def answer(self, q: str) -> Answer:
+        hits = self.retrieve(q)
+        if not hits:
+            return Answer("", [], True, "no hits")
+        ctx = {h.chunk.cid: h.chunk for h in hits}
+        order = list(ctx)
+        doc = {
+            "type": "document",
+            "source": {"type": "content", "content": [{"type": "text", "text": ctx[c].text} for c in order]},
+            "title": "Retrieved project document sentences",
+            "citations": {"enabled": True},
+        }
+        msg = self.client.messages.create(
+            model=self.model, max_tokens=1024, system=CITE_SYSTEM,
+            output_config={"effort": "low"},
+            messages=[{"role": "user", "content": [doc, {"type": "text", "text": q}]}],
+        )
+        self.usage["input_tokens"] += msg.usage.input_tokens
+        self.usage["output_tokens"] += msg.usage.output_tokens
+        if msg.stop_reason == "refusal":
+            return Answer("", [], True, "refusal")
+        text, cites = "", []
+        for b in msg.content:
+            if getattr(b, "type", "") != "text":
+                continue
+            text += b.text
+            for c in getattr(b, "citations", None) or []:
+                if getattr(c, "type", "") == "content_block_location":
+                    for i in range(c.start_block_index, c.end_block_index):
+                        if 0 <= i < len(order) and order[i] not in cites:
+                            cites.append(order[i])
+        if "NOT_IN_DOCUMENTS" in text:
+            return Answer("", [], True, "model abstained")
+        return verify(Answer(text.strip(), cites), ctx)

@@ -20,6 +20,10 @@ _DENY_NODES = tuple(
         "TruncateTable", "Command", "Grant", "Revoke", "Copy", "Use", "Set", "Pragma",
         "Attach", "Detach", "Install", "Load", "Into", "Transaction", "Commit", "Rollback",
         "Cache", "Uncache", "Refresh", "Describe", "Export", "LoadData",
+        # time travel reads data the current snapshot no longer shows
+        "Version",
+        # row generators turn a cheap query into a billion-row one
+        "GenerateSeries", "ExplodingGenerateSeries", "GenerateDateArray", "GenerateTimestampArray",
     ) if hasattr(exp, n)
 )
 _DENY_FUNCS = {

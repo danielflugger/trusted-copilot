@@ -17,7 +17,7 @@ import time
 from pathlib import Path
 
 from .agent import Agent, ClaudePlanner, RunStore, Tool
-from .answer import ClaudeAnswerer, ExtractiveAnswerer
+from .answer import ClaudeCitationsAnswerer, ExtractiveAnswerer
 from .audit import AuditLog
 from .corpus import CHUNKERS, load_sentences
 from .nl2sql import Nl2Sql, claude_generate
@@ -61,13 +61,16 @@ def build_agent() -> Agent:
 
     tools = [
         Tool("search_docs", "Search project specs and meeting minutes. Returns citable sentence ids.",
-             {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]}, search_docs),
+             {"type": "object", "properties": {"query": {"type": "string", "maxLength": 500}},
+              "required": ["query"], "additionalProperties": False}, search_docs),
         Tool("query_warehouse", "Run one read-only SELECT against tables: " +
              "; ".join(f"{t}({', '.join(c)})" for t, c in guard.schema.items()),
-             {"type": "object", "properties": {"sql": {"type": "string"}}, "required": ["sql"]}, query_warehouse),
+             {"type": "object", "properties": {"sql": {"type": "string", "maxLength": 4000}},
+              "required": ["sql"], "additionalProperties": False}, query_warehouse),
         Tool("create_rfi", "Create an RFI draft in the project system.",
-             {"type": "object", "properties": {"subject": {"type": "string"}, "body": {"type": "string"}},
-              "required": ["subject", "body"]}, create_rfi, writes=True),
+             {"type": "object", "properties": {"subject": {"type": "string", "maxLength": 200},
+                                   "body": {"type": "string", "maxLength": 5000}},
+              "required": ["subject", "body"], "additionalProperties": False}, create_rfi, writes=True),
     ]
     system = ("You are a construction project copilot. Cite sentence ids from search_docs for any "
               "claim about the documents. Use query_warehouse for numbers. If you lack the data, say so.")
@@ -86,7 +89,7 @@ def main():
     args = ap.parse_args()
 
     if args.cmd == "ask":
-        ans = (ClaudeAnswerer if args.live else ExtractiveAnswerer)(index()).answer(args.question)
+        ans = (ClaudeCitationsAnswerer if args.live else ExtractiveAnswerer)(index()).answer(args.question)
         print(json.dumps(ans.__dict__, indent=2))
     elif args.cmd == "sql":
         STATE.mkdir(exist_ok=True)

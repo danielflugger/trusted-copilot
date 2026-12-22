@@ -175,6 +175,9 @@ class Agent:
         try:
             if tool is None:
                 raise KeyError(f"unknown tool {tc.name}")
+            problems = validate_input(tool.input_schema, tc.input)
+            if problems:
+                raise ValueError("invalid tool input: " + "; ".join(problems))
             out = tool.fn(**tc.input)
             state["consecutive_failures"] = 0
             if tool.writes:
@@ -192,6 +195,33 @@ class Agent:
         self.audit.write("run.stopped", run=run_id, reason=reason, steps=state["steps"],
                          tool_calls=state["tool_calls"], cost=state["cost"])
         return {"run": run_id, "status": reason}
+
+
+_TYPES = {"string": str, "integer": int, "number": (int, float), "boolean": bool, "array": list, "object": dict}
+
+
+def validate_input(schema: dict, data) -> list[str]:
+    """Small JSON-schema subset check (object, required, property types, enum,
+    additionalProperties) run before any tool executes, so a malformed or
+    truncated tool call is returned to the model as an error instead of running."""
+    if schema.get("type", "object") == "object" and not isinstance(data, dict):
+        return ["input must be an object"]
+    out = [f"missing required field '{k}'" for k in schema.get("required", []) if k not in data]
+    props = schema.get("properties", {})
+    for k, v in data.items():
+        spec = props.get(k)
+        if spec is None:
+            if schema.get("additionalProperties") is False:
+                out.append(f"unexpected field '{k}'")
+            continue
+        t = _TYPES.get(spec.get("type", ""))
+        if t and (not isinstance(v, t) or (spec.get("type") in ("integer", "number") and isinstance(v, bool))):
+            out.append(f"field '{k}' must be {spec['type']}")
+        if "enum" in spec and v not in spec["enum"]:
+            out.append(f"field '{k}' must be one of {spec['enum']}")
+        if spec.get("type") == "string" and "maxLength" in spec and isinstance(v, str) and len(v) > spec["maxLength"]:
+            out.append(f"field '{k}' longer than {spec['maxLength']}")
+    return out
 
 
 def _key(tc: ToolCall) -> str:

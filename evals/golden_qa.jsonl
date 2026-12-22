@@ -52,6 +52,26 @@
 {"id": "a52", "q": "How long was curing extended for the level 3 slab?", "gold": "extend the curing period for the level 3 slab", "fact": "10 days"}
 {"id": "a53", "q": "What slag cement replacement was approved for the remaining elevated slabs?", "gold": "slag cement at 35 percent", "fact": "35 percent"}
 {"id": "a54", "q": "Was the request to waive the second flood test at the east planter approved?", "gold": "Rejected: the request to waive", "fact": "Rejected"}
+{"id": "a55", "q": "Are aluminum conductors allowed?", "gold": "aluminum conductors are not permitted", "fact": "not permitted"}
+{"id": "a56", "q": "What is the smallest conductor size allowed for branch circuits?", "gold": "Minimum branch circuit conductor size", "fact": "No. 12 AWG"}
+{"id": "a57", "q": "Which wire sizes must be stranded?", "gold": "No. 8 AWG and larger shall be stranded", "fact": "No. 8 AWG"}
+{"id": "a58", "q": "Where is MC cable permitted?", "gold": "Metal-clad cable type MC", "fact": "dwelling units"}
+{"id": "a59", "q": "What voltage drop is allowed on branch circuits?", "gold": "maximum voltage drop of 3 percent", "fact": "3 percent"}
+{"id": "a60", "q": "What color is phase B on 480Y/277 V systems?", "gold": "Color-code 480Y/277 V", "fact": "orange"}
+{"id": "a61", "q": "What megohmmeter voltage is used for feeder insulation testing?", "gold": "Test feeder insulation resistance", "fact": "1,000 V"}
+{"id": "a62", "q": "What is the minimum acceptable insulation resistance?", "gold": "Minimum acceptable insulation resistance", "fact": "100 megohms"}
+{"id": "a63", "q": "When are feeder terminations infrared-scanned?", "gold": "Infrared-scan all feeder terminations", "fact": "30 days"}
+{"id": "a64", "q": "Which connectors are used on No. 8 AWG and larger conductors?", "gold": "Use compression lugs", "fact": "compression lugs"}
+{"id": "a65", "q": "What slab edge thickness should be used at stair 2?", "gold": "Use the 10 inch slab edge", "fact": "10 inch"}
+{"id": "a66", "q": "How high does the membrane go up the elevator pit walls?", "gold": "extend the sheet membrane under and up the elevator pit", "fact": "12 inches"}
+{"id": "a67", "q": "Which room gets matte black hinges?", "gold": "amenity lounge", "fact": "amenity lounge"}
+{"id": "a68", "q": "How much should the corridor duct be lowered at grid C-4?", "gold": "Lower the duct by 4 inches", "fact": "4 inches"}
+{"id": "a69", "q": "What feeder size was recommended for panel 7A?", "gold": "Upsize the feeder to 250 kcmil", "fact": "250 kcmil"}
+{"id": "a70", "q": "Is RFI-045 open or closed?", "gold": "Status: open, pending engineer review", "fact": "open"}
+{"id": "a71", "q": "Can curing compound be used under luxury vinyl tile?", "gold": "curing compound remains prohibited because LVT", "fact": "prohibited"}
+{"id": "a72", "q": "How long did the Architect take to answer the elevator pit membrane RFI?", "gold": "Status: closed, answered in 6 working days", "fact": "6 working days"}
+{"id": "a73", "q": "Which ASI will revise the architectural section at stair 2?", "gold": "architectural section will be revised in ASI-07", "fact": "ASI-07"}
+{"id": "a74", "q": "What size duct section is used after the transition at the corridor conflict?", "gold": "transition to a 24 by 10 inch section", "fact": "24 by 10"}
 {"id": "u01", "q": "What is the compressive strength of the precast concrete plank?", "gold": null, "fact": null}
 {"id": "u02", "q": "What is the warranty period for door hardware?", "gold": null, "fact": null}
 {"id": "u03", "q": "How much did the level 3 slab rework cost?", "gold": null, "fact": null}
@@ -66,3 +86,9 @@
 {"id": "u12", "q": "What paint color is specified for the stair doors?", "gold": null, "fact": null}
 {"id": "u13", "q": "How much will the luxury vinyl tile substitution cost?", "gold": null, "fact": null}
 {"id": "u14", "q": "What sprinkler head spacing is required?", "gold": null, "fact": null}
+{"id": "u15", "q": "What is the fire alarm cable type?", "gold": null, "fact": null}
+{"id": "u16", "q": "Who is the electrical subcontractor?", "gold": null, "fact": null}
+{"id": "u17", "q": "What is the cost of upsizing the feeder to panel 7A?", "gold": null, "fact": null}
+{"id": "u18", "q": "What hinge finish is used at the rooftop terrace doors?", "gold": null, "fact": null}
+{"id": "u19", "q": "When will ASI-07 be issued?", "gold": null, "fact": null}
+{"id": "u20", "q": "What conductor insulation is required for fire alarm circuits?", "gold": null, "fact": null}

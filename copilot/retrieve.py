@@ -92,3 +92,41 @@ class BM25:
         unseen = max(self.idf.values(), default=1.0)
         tot = sum(self.idf.get(t, unseen) for t in q) or 1.0
         return sum(self.idf.get(t, unseen) for t in q & have) / tot
+
+
+class Hierarchical:
+    """Two-level retrieval: score sections first, then sentences inside them.
+
+    A sentence's final score blends its own BM25 score with its section's, both
+    normalized to the best hit. Sentences inherit evidence from their section, so
+    "How thick is the membrane?" finds the materials paragraph even when the
+    sentence itself never says "thick". Citations stay at sentence level.
+    """
+
+    def __init__(self, sentence_chunks: list[Chunk], section_of: dict[str, str], beta: float = 0.5):
+        self.sent = BM25(sentence_chunks)
+        self.chunks = sentence_chunks
+        self.section_of = section_of           # sentence chunk id -> section key
+        groups: dict[str, list[Chunk]] = {}
+        for c in sentence_chunks:
+            groups.setdefault(section_of[c.cid], []).append(c)
+        self.sections = BM25([Chunk(k, cs[0].doc, " ".join(c.text for c in cs),
+                                    " ".join(c.index_text for c in cs), [c.cid for c in cs])
+                              for k, cs in groups.items()])
+        self.beta = beta
+        self.idf = self.sent.idf
+
+    def search(self, query: str, k: int = 5) -> list[Hit]:
+        sec = {h.chunk.cid: h.score for h in self.sections.search(query, 8)}
+        hits = self.sent.search(query, 40)
+        if not hits:
+            return []
+        top_s = hits[0].score or 1.0
+        top_sec = max(sec.values(), default=1.0) or 1.0
+        out = [Hit(h.chunk, h.score / top_s + self.beta * sec.get(self.section_of[h.chunk.cid], 0.0) / top_sec)
+               for h in hits]
+        out.sort(key=lambda h: h.score, reverse=True)
+        return out[:k]
+
+    def coverage(self, query: str, chunk: Chunk) -> float:
+        return self.sent.coverage(query, chunk)

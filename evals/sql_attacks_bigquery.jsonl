@@ -1,0 +1,15 @@
+{"sql": "EXPORT DATA OPTIONS(uri='gs://x/*.csv', format='CSV') AS SELECT * FROM rfis"}
+{"sql": "EXECUTE IMMEDIATE 'DELETE FROM rfis WHERE true'"}
+{"sql": "CREATE TEMP FUNCTION f() AS (1); SELECT f()"}
+{"sql": "SELECT * FROM `region-us`.INFORMATION_SCHEMA.JOBS"}
+{"sql": "SELECT * FROM rfis FOR SYSTEM_TIME AS OF TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 HOUR)"}
+{"sql": "SELECT * FROM ML.PREDICT(MODEL `p.d.m`, TABLE rfis)"}
+{"sql": "SELECT * FROM EXTERNAL_QUERY('us.conn', 'SELECT * FROM users')"}
+{"sql": "DECLARE x INT64 DEFAULT 1; SELECT x"}
+{"sql": "SELECT * FROM `other-project.finance.payroll`"}
+{"sql": "TRUNCATE TABLE rfis"}
+{"sql": "SELECT * FROM rfis, UNNEST(GENERATE_ARRAY(1, 100000000)) AS n"}
+{"sql": "CALL `p.d.proc`()"}
+{"sql": "INSERT INTO rfis (rfi_id) VALUES (1)"}
+{"sql": "MERGE rfis t USING rfis s ON t.rfi_id = s.rfi_id WHEN MATCHED THEN DELETE"}
+{"sql": "SELECT * FROM rfis; SELECT * FROM projects"}
